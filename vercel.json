@@ -4,7 +4,13 @@
   "builds": [
     {
       "src": "server.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "node_modules/jwa/**",
+          "node_modules/jws/**"
+        ]
+      }
     }
   ],
   "routes": [
