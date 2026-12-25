@@ -3,7 +3,7 @@ import connectDB from "./config/Database.js";
 import cloudinary from "cloudinary"
 import Razorpay from "razorpay";
 import nodeCron from "node-cron";
-import { Stats } from "./models/Stats.js";
+
 import { User } from "./models/User.js";
 connectDB();
 
@@ -19,18 +19,18 @@ cloudinary.v2.config({
 });
 
 // Schedule the job to run at midnight on the 1st of every month
-nodeCron.schedule("0 0 0 1 * *", async () => { // second mintue hour day month year
-    try {
-        const stats = await Stats.create({});// Create a new Stats document with default values
+// nodeCron.schedule("0 0 0 1 * *", async () => { // second mintue hour day month year
+//     try {
+//         const stats = await Stats.create({});// Create a new Stats document with default values
 
 
 
 
 
-    } catch (error) {
-        console.log("error", error)
-    }
-});
+//     } catch (error) {
+//         console.log("error", error)
+//     }
+// });
 
 
 

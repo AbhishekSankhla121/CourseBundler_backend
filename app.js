@@ -11,6 +11,7 @@ import course from './routes/courseRoutes.js'
 import user from './routes/userRoutes.js'
 import payments from './routes/paymentRoute.js'
 import other from './routes/otherRoutes.js'
+import { Stats } from "./models/Stats.js";
 // importing Routes end//
 
 
@@ -44,6 +45,20 @@ app.use("/api/v1", other);
 app.get("/", (req, res) => {
     res.send(`<h1>Site is Working. <a href=${process.env.FRONTEND_URL}>click here</a> to visit frontend: </h1>`);
 })
+
+app.get("/api/v1/cron/monthly-stats", async (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
+    return res.status(401).json({ success: false });
+  }
+  try {
+    await Stats.create({});
+    res.json({ success: true });
+  } catch (error) {
+    console.log("error", error);
+    res.status(500).json({ success: false });
+  }
+});
 export default app;
 
 
