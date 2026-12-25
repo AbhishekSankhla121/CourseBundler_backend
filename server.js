@@ -37,3 +37,6 @@ nodeCron.schedule("0 0 0 1 * *", async () => { // second mintue hour day month y
 app.listen(process.env.PORT, () => {
     console.log(`listen port at : http://localhost:${process.env.PORT}`)
 });
+
+
+export default app
